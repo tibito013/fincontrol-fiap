@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FinControl: visão geral das finanças pessoais. Projeto acadêmico FIAP com HTML e Tailwind CSS local.">
+  <meta name="theme-color" content="#142842">
+  <title>Visão Geral | FinControl</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="min-h-screen bg-surface font-sans text-ink antialiased">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- No mobile, a barra lateral se transforma em um cabeçalho com menu em grade. -->
+  <aside class="sidebar flex flex-col bg-ink text-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-[260px]" aria-label="Navegação do FinControl">
+    <a class="brand block text-[28px] font-bold tracking-[-0.6px]" href="#conteudo" aria-label="FinControl, início">FinControl</a>
+    <p class="menu-label text-xs font-semibold uppercase text-sidebar-muted">Menu principal</p>
+    <nav aria-label="Menu principal">
+      <ul class="nav-list grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1 lg:gap-2">
+        <li><a class="nav-item nav-current" href="#conteudo" aria-current="page">DASHBOARD</a></li>
+        <li><a class="nav-item" href="#transacoes">Transações</a></li>
+        <li><button class="nav-item" type="button" disabled title="Tela não incluída nesta atividade" aria-describedby="nota-prototipo">Dívidas</button></li>
+        <li><button class="nav-item" type="button" disabled title="Tela não incluída nesta atividade" aria-describedby="nota-prototipo">Metas</button></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="conteudo" class="main-content min-w-0 lg:ml-[260px]" tabindex="-1">
+    <header class="page-heading flex flex-col items-start justify-between gap-5 sm:flex-row">
+      <div class="min-w-0">
+        <h1 class="text-[28px] leading-tight font-bold tracking-[-0.6px] sm:text-[32px]">Visão Geral</h1>
+        <p class="subtitle mt-2 text-base leading-relaxed text-muted">Acompanhe sua vida financeira em um só lugar</p>
+      </div>
+      <button class="new-transaction shrink-0 rounded-[10px] bg-brand px-5 font-medium text-white" type="button" disabled title="Protótipo estático: cadastro não disponível nesta tela" aria-describedby="nota-prototipo">+ Nova transação</button>
+    </header>
+
+    <section class="summary-grid grid grid-cols-1 gap-5 sm:grid-cols-3 lg:gap-[30px]" aria-label="Resumo financeiro do mês">
+      <article class="summary-card rounded-[14px] bg-white">
+        <h2 class="text-base font-medium text-muted">Saldo total</h2>
+        <p class="amount font-bold tracking-[-0.4px]">R$ 8.450,00</p>
+        <p class="text-sm font-medium text-positive">Saldo disponível</p>
+      </article>
+      <article class="summary-card rounded-[14px] bg-white">
+        <h2 class="text-base font-medium text-muted">Receitas</h2>
+        <p class="amount font-bold tracking-[-0.4px]">R$ 12.500,00</p>
+        <p class="text-sm font-medium text-positive">Entradas do mês</p>
+      </article>
+      <article class="summary-card rounded-[14px] bg-white">
+        <h2 class="text-base font-medium text-muted">Despesas</h2>
+        <p class="amount font-bold tracking-[-0.4px]">R$ 4.050,00</p>
+        <p class="text-sm font-medium text-negative">Saídas do mês</p>
+      </article>
+    </section>
+
+    <div class="detail-grid mt-10 grid min-w-0 grid-cols-1 gap-[30px] xl:grid-cols-[1.143fr_1fr]">
+      <section class="detail-card rounded-[14px] bg-white" aria-labelledby="resumo-titulo">
+        <h2 id="resumo-titulo" class="text-lg font-semibold">Resumo mensal</h2>
+        <p class="mt-1 text-sm leading-relaxed text-muted">Receitas e despesas dos últimos meses</p>
+        <figure class="monthly-chart">
+          <div class="chart-columns" role="img" aria-label="Gráfico ilustrativo de janeiro a maio. Em todos os meses, as receitas são superiores às despesas. Março tem as maiores barras. Valores monetários não especificados no protótipo.">
+            <div class="month-group" aria-hidden="true"><div class="bar-pair"><span class="bar income jan-income"></span><span class="bar expense jan-expense"></span></div><span class="month-label">Jan</span></div>
+            <div class="month-group" aria-hidden="true"><div class="bar-pair"><span class="bar income feb-income"></span><span class="bar expense feb-expense"></span></div><span class="month-label">Fev</span></div>
+            <div class="month-group" aria-hidden="true"><div class="bar-pair"><span class="bar income mar-income"></span><span class="bar expense mar-expense"></span></div><span class="month-label">Mar</span></div>
+            <div class="month-group" aria-hidden="true"><div class="bar-pair"><span class="bar income apr-income"></span><span class="bar expense apr-expense"></span></div><span class="month-label">Abr</span></div>
+            <div class="month-group" aria-hidden="true"><div class="bar-pair"><span class="bar income may-income"></span><span class="bar expense may-expense"></span></div><span class="month-label">Mai</span></div>
+          </div>
+          <figcaption class="chart-legend flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
+            <span class="inline-flex items-center gap-2"><span class="legend-dot bg-brand" aria-hidden="true"></span>Receitas</span>
+            <span class="inline-flex items-center gap-2"><span class="legend-dot bg-chart-red" aria-hidden="true"></span>Despesas</span>
+            <span>Dados ilustrativos</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="transacoes" class="detail-card min-w-0 scroll-mt-6 rounded-[14px] bg-white" aria-labelledby="transacoes-titulo">
+        <h2 id="transacoes-titulo" class="text-lg font-semibold">Últimas transações</h2>
+        <ul class="transaction-list" aria-label="Movimentações recentes">
+          <li class="transaction-row"><span>Salário</span><span class="transaction-value text-positive"><span class="sr-only">Entrada: </span>+ R$ 3.000,00</span></li>
+          <li class="transaction-row"><span>Aluguel</span><span class="transaction-value text-negative"><span class="sr-only">Saída: </span>- R$ 1.200,00</span></li>
+          <li class="transaction-row"><span>Mercado</span><span class="transaction-value text-negative"><span class="sr-only">Saída: </span>- R$ 380,00</span></li>
+          <li class="transaction-row"><span>Investimento</span><span class="transaction-value text-positive"><span class="sr-only">Entrada: </span>+ R$ 500,00</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="page-footer text-xs leading-relaxed text-muted">
+      <p id="nota-prototipo">Protótipo acadêmico FIAP · Dados fictícios. Apenas a tela Visão Geral foi implementada. Cadastro de transações, Dívidas e Metas estão indisponíveis nesta entrega.</p>
+    </footer>
+  </main>
+</body>
+</html>

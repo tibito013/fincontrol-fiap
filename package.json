@@ -1,0 +1,15 @@
+{
+  "name": "fincontrol-fiap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tela responsiva acadêmica FinControl - FIAP",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./css/styles.css --minify",
+    "watch": "tailwindcss -i ./src/input.css -o ./css/styles.css --watch"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.3.1",
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
